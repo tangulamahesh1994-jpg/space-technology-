@@ -1,0 +1,1009 @@
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>International Space Technology</title> <style>
+/* ==============================
+BASIC SETTINGS
+================================ */
+
+{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+
+html {
+scroll-behavior: smooth;
+}
+
+body {
+font-family: Arial, Helvetica, sans-serif;
+background: #020617;
+color: white;
+min-height: 100vh;
+}
+
+/* ==============================
+SPACE BACKGROUND
+================================ */
+
+body {
+background:
+radial-gradient(circle at 20% 20%, rgba(37,99,235,0.35), transparent 25%),
+radial-gradient(circle at 80% 80%, rgba(124,58,237,0.35), transparent 25%),
+linear-gradient(135deg, #020617, #0f172a, #020617);
+}
+
+/* Stars */
+
+body::before {
+content: "";
+position: fixed;
+inset: 0;
+z-index: -1;
+
+background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(#60a5fa 1px, transparent 1px);
+
+background-size: 80px 80px, 120px 120px;
+background-position: 10px 20px, 50px 70px;
+
+opacity: 0.5;
+
+}
+
+/* ==============================
+HOME PAGE
+================================ */
+
+#home {
+min-height: 100vh;
+padding: 40px 20px;
+}
+
+header {
+text-align: center;
+max-width: 1000px;
+margin: auto;
+}
+
+.space-icon {
+font-size: 70px;
+margin-bottom: 15px;
+}
+
+header h1 {
+font-size: 48px;
+color: #60a5fa;
+text-shadow: 0 0 25px #2563eb;
+margin-bottom: 15px;
+}
+
+header p {
+color: #cbd5e1;
+font-size: 18px;
+line-height: 1.7;
+}
+
+/* ==============================
+CONNECTOR SECTION
+================================ */
+
+.network {
+max-width: 1200px;
+margin: 60px auto;
+padding: 35px;
+
+background: rgba(15,23,42,0.85);
+
+border: 1px solid #2563eb;
+border-radius: 25px;
+
+box-shadow:
+    0 0 30px rgba(37,99,235,0.25);
+
+}
+
+.network h2 {
+text-align: center;
+color: #93c5fd;
+margin-bottom: 35px;
+font-size: 28px;
+}
+
+/* Five connectors */
+
+.connectors {
+display: grid;
+grid-template-columns: repeat(5, 1fr);
+gap: 20px;
+}
+
+.connector {
+padding: 30px 15px;
+
+text-align: center;
+
+background:
+    linear-gradient(145deg, #0f172a, #172554);
+
+border: 1px solid #334155;
+border-radius: 20px;
+
+cursor: pointer;
+
+transition: all 0.3s ease;
+
+}
+
+.connector:hover {
+transform: translateY(-10px);
+
+border-color: #38bdf8;
+
+box-shadow:
+    0 0 25px rgba(14,165,233,0.7);
+
+}
+
+.connector-icon {
+font-size: 50px;
+margin-bottom: 15px;
+}
+
+.connector h3 {
+color: #e0f2fe;
+margin-bottom: 10px;
+}
+
+.connector p {
+color: #94a3b8;
+font-size: 13px;
+}
+
+/* ==============================
+PAGE SECTIONS
+================================ */
+
+.page {
+display: none;
+
+min-height: 100vh;
+
+padding: 50px 20px;
+
+}
+
+.page.active {
+display: block;
+}
+
+/* Page container */
+
+.page-container {
+max-width: 1000px;
+margin: auto;
+
+background: rgba(15,23,42,0.95);
+
+border: 1px solid #38bdf8;
+border-radius: 25px;
+
+padding: 40px;
+
+box-shadow:
+    0 0 40px rgba(14,165,233,0.3);
+
+animation: pageOpen 0.5s ease;
+
+}
+
+@keyframes pageOpen {
+
+from {
+    opacity: 0;
+    transform: translateY(30px);
+}
+
+to {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+}
+
+/* ==============================
+PAGE HEADER
+================================ */
+
+.page-title {
+text-align: center;
+margin-bottom: 35px;
+}
+
+.page-title .big-icon {
+font-size: 65px;
+margin-bottom: 15px;
+}
+
+.page-title h2 {
+color: #38bdf8;
+font-size: 36px;
+margin-bottom: 15px;
+}
+
+.page-title p {
+color: #cbd5e1;
+line-height: 1.8;
+}
+
+/* ==============================
+INFORMATION BOXES
+================================ */
+
+.information {
+display: grid;
+
+grid-template-columns: 1fr 1fr;
+
+gap: 20px;
+
+margin-top: 30px;
+
+}
+
+.info-box {
+padding: 25px;
+
+background: #0f172a;
+
+border: 1px solid #334155;
+
+border-radius: 18px;
+
+}
+
+.info-box h3 {
+color: #93c5fd;
+margin-bottom: 12px;
+}
+
+.info-box p {
+color: #cbd5e1;
+line-height: 1.8;
+}
+
+/* ==============================
+BACK BUTTON
+================================ */
+
+.back-button {
+display: block;
+
+width: 220px;
+
+margin: 40px auto 0;
+
+padding: 14px 20px;
+
+text-align: center;
+
+background: linear-gradient(
+    90deg,
+    #2563eb,
+    #7c3aed
+);
+
+color: white;
+
+border-radius: 30px;
+
+cursor: pointer;
+
+font-weight: bold;
+
+transition: 0.3s;
+
+}
+
+.back-button:hover {
+transform: scale(1.05);
+
+box-shadow:
+    0 0 25px rgba(96,165,250,0.7);
+
+}
+
+/* ==============================
+FOOTER
+================================ */
+
+footer {
+text-align: center;
+
+padding: 25px;
+
+color: #64748b;
+
+border-top: 1px solid #1e293b;
+
+}
+
+/* ==============================
+MOBILE DESIGN
+================================ */
+
+@media (max-width: 900px) {
+
+.connectors {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+header h1 {
+    font-size: 38px;
+}
+
+}
+
+@media (max-width: 600px) {
+
+.connectors {
+    grid-template-columns: 1fr;
+}
+
+.information {
+    grid-template-columns: 1fr;
+}
+
+header h1 {
+    font-size: 30px;
+}
+
+.page-container {
+    padding: 25px;
+}
+
+}
+
+</style> </head> <body> <!-- ===================================================== HOME PAGE ====================================================== --> <section id="home" class="page active">
+<header>
+
+    <div class="space-icon">
+        🌍🚀
+    </div>
+
+    <h1>
+        INTERNATIONAL SPACE TECHNOLOGY
+    </h1>
+
+    <p>
+        Exploring the technologies, systems and international
+        cooperation that make space exploration, communication,
+        observation and scientific research possible.
+    </p>
+
+</header>
+
+<div class="network">
+
+    <h2>
+        🌐 SPACE TECHNOLOGY CONNECTORS
+    </h2>
+
+    <div class="connectors">
+
+        <!-- CONNECTOR 1 -->
+
+        <div class="connector"
+             onclick="openPage('satellite')">
+
+            <div class="connector-icon">
+                🛰️
+            </div>
+
+            <h3>
+                Satellite Technology
+            </h3>
+
+            <p>
+                Open Page →
+            </p>
+
+        </div>
+
+        <!-- CONNECTOR 2 -->
+
+        <div class="connector"
+             onclick="openPage('launch')">
+
+            <div class="connector-icon">
+                🚀
+            </div>
+
+            <h3>
+                Launch Systems
+            </h3>
+
+            <p>
+                Open Page →
+            </p>
+
+        </div>
+
+        <!-- CONNECTOR 3 -->
+
+        <div class="connector"
+             onclick="openPage('communication')">
+
+            <div class="connector-icon">
+                📡
+            </div>
+
+            <h3>
+                Space Communication
+            </h3>
+
+            <p>
+                Open Page →
+            </p>
+
+        </div>
+
+        <!-- CONNECTOR 4 -->
+
+        <div class="connector"
+             onclick="openPage('exploration')">
+
+            <div class="connector-icon">
+                🌙
+            </div>
+
+            <h3>
+                Space Exploration
+            </h3>
+
+            <p>
+                Open Page →
+            </p>
+
+        </div>
+
+        <!-- CONNECTOR 5 -->
+
+        <div class="connector"
+             onclick="openPage('earth')">
+
+            <div class="connector-icon">
+                🌎
+            </div>
+
+            <h3>
+                Earth Observation
+            </h3>
+
+            <p>
+                Open Page →
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer>
+
+    International Space Technology Portal © 2026
+
+</footer>
+
+</section> <!-- ===================================================== PAGE 1 - SATELLITE TECHNOLOGY ====================================================== --> <section id="satellite" class="page">
+<div class="page-container">
+
+    <div class="page-title">
+
+        <div class="big-icon">
+            🛰️
+        </div>
+
+        <h2>
+            Satellite Technology
+        </h2>
+
+        <p>
+            Satellite technology is one of the most important
+            parts of modern international space activities.
+        </p>
+
+    </div>
+
+    <div class="information">
+
+        <div class="info-box">
+
+            <h3>
+                What is Satellite Technology?
+            </h3>
+
+            <p>
+                Satellites are spacecraft placed in orbit around
+                Earth or other celestial bodies. They can collect
+                information, provide communication services,
+                support navigation and perform scientific research.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                International Applications
+            </h3>
+
+            <p>
+                Countries and organizations use satellites for
+                weather forecasting, navigation, telecommunications,
+                disaster monitoring, scientific research and
+                environmental observation.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                Important Technologies
+            </h3>
+
+            <p>
+                Satellite systems include solar power systems,
+                antennas, computers, sensors, propulsion systems,
+                thermal control and communication equipment.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                Future Development
+            </h3>
+
+            <p>
+                Future satellite systems are expected to become
+                smaller, more capable and more interconnected,
+                supporting increasingly sophisticated space
+                missions and services.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="back-button"
+         onclick="goHome()">
+
+        ← Back to Space Network
+
+    </div>
+
+</div>
+
+</section> <!-- ===================================================== PAGE 2 - LAUNCH SYSTEMS ====================================================== --> <section id="launch" class="page">
+<div class="page-container">
+
+    <div class="page-title">
+
+        <div class="big-icon">
+            🚀
+        </div>
+
+        <h2>
+            Launch Systems
+        </h2>
+
+        <p>
+            Launch systems transport spacecraft and satellites
+            from Earth into space.
+        </p>
+
+    </div>
+
+    <div class="information">
+
+        <div class="info-box">
+
+            <h3>
+                What are Launch Systems?
+            </h3>
+
+            <p>
+                A launch system includes the launch vehicle,
+                propulsion systems, guidance systems, ground
+                infrastructure and other technologies required
+                to place a spacecraft into orbit.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                International Cooperation
+            </h3>
+
+            <p>
+                Space missions can involve cooperation between
+                multiple countries, research organizations and
+                commercial companies. International cooperation
+                can combine scientific expertise and technical
+                capabilities.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                Propulsion
+            </h3>
+
+            <p>
+                Rocket propulsion produces the thrust needed to
+                overcome Earth's gravity and place payloads into
+                their required trajectories.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                Reusable Technology
+            </h3>
+
+            <p>
+                Reusable launch technologies are being developed
+                to reduce the cost and improve the operational
+                efficiency of some space-launch activities.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="back-button"
+         onclick="goHome()">
+
+        ← Back to Space Network
+
+    </div>
+
+</div>
+
+</section> <!-- ===================================================== PAGE 3 - SPACE COMMUNICATION ====================================================== --> <section id="communication" class="page">
+<div class="page-container">
+
+    <div class="page-title">
+
+        <div class="big-icon">
+            📡
+        </div>
+
+        <h2>
+            Space Communication
+        </h2>
+
+        <p>
+            Communication systems connect spacecraft with
+            ground stations and enable the exchange of data.
+        </p>
+
+    </div>
+
+    <div class="information">
+
+        <div class="info-box">
+
+            <h3>
+                Communication Links
+            </h3>
+
+            <p>
+                Spacecraft use radio systems and antennas to
+                send commands and scientific information to
+                Earth and receive instructions from mission
+                control centers.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                Ground Stations
+            </h3>
+
+            <p>
+                Ground stations use large antennas and
+                communication equipment to communicate with
+                satellites and deep-space spacecraft.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                Global Connectivity
+            </h3>
+
+            <p>
+                International communication networks can support
+                spacecraft operations across different parts of
+                Earth and help missions maintain contact with
+                space assets.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                Scientific Data
+            </h3>
+
+            <p>
+                Space communication allows instruments aboard
+                spacecraft to transmit images, measurements and
+                other scientific data to researchers on Earth.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="back-button"
+         onclick="goHome()">
+
+        ← Back to Space Network
+
+    </div>
+
+</div>
+
+</section> <!-- ===================================================== PAGE 4 - SPACE EXPLORATION ====================================================== --> <section id="exploration" class="page">
+<div class="page-container">
+
+    <div class="page-title">
+
+        <div class="big-icon">
+            🌙
+        </div>
+
+        <h2>
+            Space Exploration
+        </h2>
+
+        <p>
+            Space exploration uses spacecraft, robots and
+            scientific instruments to study the universe.
+        </p>
+
+    </div>
+
+    <div class="information">
+
+        <div class="info-box">
+
+            <h3>
+                Moon Exploration
+            </h3>
+
+            <p>
+                Lunar missions study the Moon's surface,
+                geology, environment and resources. Robotic
+                missions also help develop technologies for
+                future exploration.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                Mars Exploration
+            </h3>
+
+            <p>
+                Mars spacecraft and robotic vehicles study the
+                planet's atmosphere, geology and surface
+                environment while searching for evidence about
+                its past conditions.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                Robotic Spacecraft
+            </h3>
+
+            <p>
+                Robotic spacecraft can travel to locations that
+                are difficult or dangerous for humans and can
+                conduct scientific measurements for long periods.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                International Research
+            </h3>
+
+            <p>
+                International space exploration can bring
+                together scientists, engineers and research
+                institutions to study planets, moons, asteroids
+                and the wider universe.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="back-button"
+         onclick="goHome()">
+
+        ← Back to Space Network
+
+    </div>
+
+</div>
+
+</section> <!-- ===================================================== PAGE 5 - EARTH OBSERVATION ====================================================== --> <section id="earth" class="page">
+<div class="page-container">
+
+    <div class="page-title">
+
+        <div class="big-icon">
+            🌎
+        </div>
+
+        <h2>
+            Earth Observation
+        </h2>
+
+        <p>
+            Earth-observation satellites collect information
+            about our planet from space.
+        </p>
+
+    </div>
+
+    <div class="information">
+
+        <div class="info-box">
+
+            <h3>
+                Monitoring Earth
+            </h3>
+
+            <p>
+                Earth-observation spacecraft use cameras,
+                radar and other sensors to collect information
+                about land, oceans and the atmosphere.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                Weather Monitoring
+            </h3>
+
+            <p>
+                Meteorological satellites provide information
+                used to monitor clouds, storms, atmospheric
+                conditions and weather patterns.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                Disaster Management
+            </h3>
+
+            <p>
+                Satellite observations can provide valuable
+                information during floods, cyclones, wildfires,
+                earthquakes and other natural disasters.
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <h3>
+                Environmental Research
+            </h3>
+
+            <p>
+                Earth-observation data can help researchers
+                study forests, oceans, ice, agriculture,
+                pollution and long-term environmental changes.
+            </p>
+
+        </div>
+
+    </div>
+
+    <div class="back-button"
+         onclick="goHome()">
+
+        ← Back to Space Network
+
+    </div>
+
+</div>
+
+</section> <!-- ===================================================== JAVASCRIPT CONTROLS THE FIVE CONNECTOR PAGES ====================================================== --> <script>
+function openPage(pageID) {
+
+/* Hide every page */
+
+const pages = document.querySelectorAll(".page");
+
+pages.forEach(function(page) {
+
+    page.classList.remove("active");
+
+});
+
+/* Show selected connector page */
+
+const selectedPage = document.getElementById(pageID);
+
+selectedPage.classList.add("active");
+
+/* Move browser to top */
+
+window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+});
+
+}
+
+function goHome() {
+
+/* Hide all pages */
+
+const pages = document.querySelectorAll(".page");
+
+pages.forEach(function(page) {
+
+    page.classList.remove("active");
+
+});
+
+
+/* Show home page */
+
+document.getElementById("home").classList.add("active");
+
+
+/* Move to top */
+
+window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+});
+
+}
+
+</script> </body> </html>
